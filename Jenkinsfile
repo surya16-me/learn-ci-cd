@@ -9,12 +9,6 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Restore & Build') {
             steps {
                 sh 'dotnet restore learn-ci-cd.sln'
@@ -26,14 +20,14 @@ pipeline {
             steps {
                 // Buat credential "sonar-token" (Secret text) di Jenkins Credentials
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
-                    sh """
+                    sh '''
                         dotnet sonarscanner begin \
-                            /k:"${PROJECT_KEY}" \
-                            /d:sonar.host.url="${SONAR_URL}" \
-                            /d:sonar.token="${SONAR_TOKEN}"
+                            /k:"$PROJECT_KEY" \
+                            /d:sonar.host.url="$SONAR_URL" \
+                            /d:sonar.token="$SONAR_TOKEN"
                         dotnet build learn-ci-cd.sln --configuration Release --no-restore
-                        dotnet sonarscanner end /d:sonar.token="${SONAR_TOKEN}"
-                    """
+                        dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
+                    '''
                 }
             }
         }
