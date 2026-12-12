@@ -1,0 +1,6 @@
+@learn_ci_cd_HostAddress = http://localhost:5014
+
+GET {{learn_ci_cd_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

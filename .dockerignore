@@ -1,0 +1,10 @@
+**/.git
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/out
+ci/
+k8s/
+Dockerfile*
+docker-compose*
